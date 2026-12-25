@@ -80,3 +80,7 @@ html[data-intro] .hero-copy { opacity: 0; visibility: hidden; }
 .kenburns img { animation: kenburns 18s var(--ease-silk) both; transform-origin: 55% 30%; } @keyframes kenburns { from { transform: scale(1.18); } }
 .goldsweep { pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgb(255 222 165 / .28) 50%, transparent 62%); background-size: 280% 100%; mix-blend-mode: screen; animation: sweep 9s ease-in-out infinite; }
 @keyframes sweep { from { background-position: 100% 0; } 60%, to { background-position: -40% 0; } }
+.hotspot { display: flex; align-items: center; gap: 8px; white-space: nowrap; min-height: 40px; padding: 6px 14px 6px 10px; border-radius: 999px; background: rgb(252 248 245 / .92); color: var(--color-plum); box-shadow: var(--shadow-soft); font-size: .95rem; }
+.hotspot span { width: 12px; height: 12px; border-radius: 50% 2px 50% 2px; background: var(--color-dustydeep); animation: breathe 2.4s ease-in-out infinite; }
+.hotspot:hover { background: #fff; }
+@media (max-width: 640px) { .hotspot { font-size: 0; padding: 0; width: 40px; justify-content: center; } }
