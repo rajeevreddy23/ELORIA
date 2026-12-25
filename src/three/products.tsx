@@ -24,7 +24,7 @@ const Wrap = ({ r, y, w = 0.9 }: { r: number; y: number; w?: number }) => <mesh 
 function Perfume({ colour, fine }: { colour: string; fine: boolean }) {
   return <group position={[0, -0.05, 0]}>
     <RoundedBox args={[1.05, 1.15, 0.5]} radius={0.11} smoothness={5} castShadow><Glass fine={fine} /></RoundedBox>
-    <RoundedBox args={[0.86, 0.8, 0.32]} radius={0.07} smoothness={4} position={[0, -0.1, 0]}><meshPhysicalMaterial color={colour} roughness={0.12} transparent opacity={0.86} emissive={colour} emissiveIntensity={0.12} /></RoundedBox>
+    <RoundedBox args={[0.86, 0.8, 0.32]} radius={0.07} smoothness={4} position={[0, -0.1, 0]}><meshPhysicalMaterial color={colour} roughness={0.12} emissive={colour} emissiveIntensity={0.12} /></RoundedBox>
     <Label position={[0, -0.06, 0.257]} w={0.66} />
     <mesh position={[0, 0.64, 0]}><cylinderGeometry args={[0.17, 0.19, 0.14, 40]} /><Gold /></mesh>
     <mesh position={[0, 0.95, 0]} castShadow><icosahedronGeometry args={[0.27, 1]} /><meshPhysicalMaterial color={colour} roughness={0.03} flatShading clearcoat={1} transparent opacity={0.92} envMapIntensity={1.8} /></mesh>
@@ -37,7 +37,7 @@ function Jar({ colour }: { colour: string }) {
 }
 function Serum({ colour, fine }: { colour: string; fine: boolean }) {
   const glass = useLathe([[0, -0.75], [0.36, -0.75], [0.42, -0.68], [0.42, 0.22], [0.36, 0.38], [0.17, 0.46], [0.17, 0.56]]), oil = useLathe([[0, -0.68], [0.34, -0.68], [0.36, -0.62], [0.36, 0.05], [0, 0.05]]);
-  return <group><mesh geometry={oil}><meshPhysicalMaterial color={colour} roughness={0.1} transparent opacity={0.88} emissive={colour} emissiveIntensity={0.15} /></mesh><mesh geometry={glass} castShadow><Glass fine={fine} colour="#fff4e4" /></mesh>
+  return <group><mesh geometry={oil}><meshPhysicalMaterial color={colour} roughness={0.1} emissive={colour} emissiveIntensity={0.15} /></mesh><mesh geometry={glass} castShadow><Glass fine={fine} colour="#fff4e4" /></mesh>
     <mesh position={[0, -0.05, 0]}><cylinderGeometry args={[0.03, 0.02, 1, 12]} /><Glass fine={false} o={0.4} /></mesh><mesh position={[0, 0.66, 0]} castShadow><cylinderGeometry args={[0.2, 0.2, 0.24, 48]} /><Gold /></mesh>
     <mesh position={[0, 0.92, 0]} castShadow><capsuleGeometry args={[0.105, 0.24, 8, 24]} /><meshStandardMaterial color="#f5e6de" roughness={0.5} /></mesh><Wrap r={0.427} y={-0.25} w={1.3} /></group>;
 }
@@ -60,7 +60,7 @@ function Palette() {
 }
 function HairOil({ colour, fine }: { colour: string; fine: boolean }) {
   const g = useLathe([[0, -0.78], [0.33, -0.78], [0.37, -0.72], [0.37, 0.35], [0.3, 0.48], [0.13, 0.53], [0.13, 0.62]]), l = useLathe([[0, -0.72], [0.31, -0.72], [0.32, -0.66], [0.32, 0.25], [0, 0.25]]);
-  return <group><mesh geometry={l}><meshPhysicalMaterial color={colour} transparent opacity={0.85} roughness={0.1} emissive={colour} emissiveIntensity={0.1} /></mesh><mesh geometry={g} castShadow><Glass fine={fine} colour="#fbe9d2" /></mesh><mesh position={[0, 0.7, 0]} castShadow><cylinderGeometry args={[0.16, 0.16, 0.2, 40]} /><Gold /></mesh>
+  return <group><mesh geometry={l}><meshPhysicalMaterial color={colour} roughness={0.1} emissive={colour} emissiveIntensity={0.1} /></mesh><mesh geometry={g} castShadow><Glass fine={fine} colour="#fbe9d2" /></mesh><mesh position={[0, 0.7, 0]} castShadow><cylinderGeometry args={[0.16, 0.16, 0.2, 40]} /><Gold /></mesh>
     <mesh position={[0, 0.88, 0]} castShadow><cylinderGeometry args={[0.1, 0.1, 0.14, 32]} /><Gold /></mesh><mesh position={[0.1, 0.93, 0]} rotation={[0, 0, Math.PI / 2]}><capsuleGeometry args={[0.045, 0.24, 6, 16]} /><Gold /></mesh><Wrap r={0.377} y={-0.2} w={1.4} /></group>;
 }
 export function ProductModel({ kind, colour, fine = true, ...rest }: G & { kind: Product['kind']; colour: string; fine?: boolean }) {

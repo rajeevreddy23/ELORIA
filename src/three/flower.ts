@@ -18,7 +18,7 @@ const KINDS: Record<Exclude<Species, 'rose'>, Kind> = {
   cosmos: { colours: ['#c98b4e', '#f3d3a6', '#fff6e6'], cup: 0.16, ruffle: 0.03, shape: v => Math.pow(v, 0.55) * (v > 0.86 ? 1 - Math.pow((v - 0.86) / 0.14, 2.4) * 0.42 : 1),
     petals: () => Array.from({ length: 16 }, (_, i) => ({ az: (i * TAU) / 8 + (i > 7 ? TAU / 16 : 0), size: i > 7 ? 0.98 : 0.84, closed: 0.12, tilt: i > 7 ? 1.38 : 1.12, curl: i > 7 ? 0.22 : 0.12, width: 0.27, lift: i > 7 ? -0.015 : 0.02, r0: 0.09, delay: i > 7 ? 0 : 0.4, seed: i })) },
 };
-export const PALETTE: Record<Species, [string, string, string]> = { rose: ['#a23a50', '#e39aa0', '#fbe3da'], lotus: KINDS.lotus.colours, dahlia: KINDS.dahlia.colours, tulip: KINDS.tulip.colours, cosmos: KINDS.cosmos.colours };
+export const PALETTE: Record<Species, [string, string, string]> = { rose: ['#841b3b', '#d35f74', '#f3b5b0'], lotus: KINDS.lotus.colours, dahlia: KINDS.dahlia.colours, tulip: KINDS.tulip.colours, cosmos: KINDS.cosmos.colours };
 
 export class FlowerGeometry extends THREE.BufferGeometry {
   private nu: number; private nv: number; private petals: Petal[] = []; private count: number; private last = -1;
@@ -27,7 +27,7 @@ export class FlowerGeometry extends THREE.BufferGeometry {
     const rose = species === 'rose';
     this.nu = Math.max(6, Math.round((rose ? 18 : species === 'dahlia' ? 6 : 12) * detail)); this.nv = Math.max(6, Math.round((rose ? 20 : species === 'dahlia' ? 9 : 16) * detail));
     if (!rose) this.petals = KINDS[species].petals();
-    this.count = rose ? 33 : this.petals.length;
+    this.count = rose ? 38 : this.petals.length;
     const { nu, nv, count } = this, per = (nu + 1) * (nv + 1), n = per * count;
     const col = new Float32Array(n * 3), uv = new Float32Array(n * 2), idx: number[] = [];
     const [deep, mid, pale] = colours.map(c => new THREE.Color(c)), c = new THREE.Color();
@@ -54,22 +54,19 @@ export class FlowerGeometry extends THREE.BufferGeometry {
     if (this.species === 'rose') this.rose(open); else this.radial(open);
     this.attributes.position.needsUpdate = true; this.computeVertexNormals();
   }
-  /** Spiral rose, after Paul Nylander's parametric surface, with added curl, ruffle and staggered opening. */
+  /** Garden rose. Heart petals wrap each other in a tight spiral; outer petals open into a bowl and roll back at the lip. */
   private rose(open: number) {
-    const { nu, nv, count } = this, a = this.attributes.position.array as Float32Array; let k = 0;
-    const step = TAU / 3.6;
+    const { nu, nv, count } = this, a = this.attributes.position.array as Float32Array; let n = 0;
     for (let p = 0; p < count; p++) {
-      const layer = p / (count - 1), local = clamp(open * 1.45 - layer * 0.45, 0, 1), e = local * local * (3 - 2 * local);
+      const k = 1 - p / (count - 1), t = clamp(open * 1.5 - (1 - k) * 0.5, 0, 1), e = t * t * (3 - 2 * t), j1 = rnd(p) - 0.5, j2 = rnd(p + 70) - 0.5;
+      const R = lerp(0.035 + 0.17 * k, 0.045 + 0.86 * Math.pow(k, 0.92), e) * (1 + j1 * 0.08), H = lerp(0.86 - 0.16 * k, 0.7 - 0.36 * k * k, e) * (1 + j2 * 0.1);
+      const aw = lerp(2.5, 0.92, Math.pow(k, 0.55)), roll = k * e, az = p * G + j2 * 0.2, tip = 0.05 * k;
       for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
-        const x = j / nv, s = i / nu, th = -TAU + (p + s) * step + p * 0.045, m = 1 - s * 2;
-        const outer = 1 - layer;
-        let phi = (Math.PI / 2) * Math.exp(-th / (8 * Math.PI)) * lerp(0.17 + 0.1 * outer, 0.97, e);
-        const curl = ss(x, 0.62, 1) * (0.12 + 0.62 * outer) * e;
-        phi += curl + Math.sin(s * 15 + p * 2.3) * 0.035 * x * x * e * (0.4 + outer);
-        const X = 1 - 0.5 * Math.pow(1.25 * m * m - 0.25, 2), grow = lerp(0.8, 1, e) * (1 + (rnd(p) - 0.5) * 0.09);
-        const y = 1.95653 * x * x * Math.pow(1.27689 * x - 1, 2) * Math.sin(phi);
-        const r = X * (x * Math.sin(phi) + y * Math.cos(phi)) * grow, h = X * (x * Math.cos(phi) - y * Math.sin(phi)) * grow;
-        a[k++] = r * Math.sin(th); a[k++] = h; a[k++] = r * Math.cos(th);
+        const v = j / nv, u = (i / nu) * 2 - 1, au = Math.abs(u), s = v * (1 - lerp(0.28, 0.42, k) * Math.pow(au, 2.5) + tip * Math.max(0, 1 - au * 5) * v);
+        const q = Math.max(0, s - 0.62) / 0.38, wave = Math.sin(u * 5 + p * 1.9) * 0.022 * q * (0.3 + k) * e;
+        const r = R * Math.pow(Math.sin(Math.min(1, s * 1.18) * Math.PI / 2), 0.85) * (1 + 0.13 * u * (1 - 0.5 * k)) + (0.3 * roll - 0.035 * (1 - k)) * q * q + wave;
+        const h = H * Math.pow(s, 1.45) - 0.2 * roll * q * q * q + wave * 0.8 - 0.1 * k * e, th = az + u * aw * lerp(0.5, 1, ss(v, 0, 0.55));
+        a[n++] = r * Math.sin(th); a[n++] = h; a[n++] = r * Math.cos(th);
       }
     }
   }
