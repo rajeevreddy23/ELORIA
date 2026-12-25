@@ -1,7 +1,7 @@
 # ÉLORIA build progress
 
 STATUS: IN PROGRESS   (change to COMPLETE only when every box is ticked and tested)
-HEARTBEAT: 2026-12-25T09:48       (local ISO time, updated by the working session at least every 15 min)
+HEARTBEAT: 2026-12-25T14:22       (local ISO time, updated by the working session at least every 15 min)
 
 The user's full brief is docs/BRIEF.md. The user asked for the whole application, not a homepage.
 
