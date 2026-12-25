@@ -39,6 +39,9 @@ export function HeroScene({ time, fine }: { time: RefObject<number>; fine: boole
     // Start just above the flower, finish facing the whole set.
     a.set(0.25 * (1 - ease(t / 3.7)), 4.3, 2.9);
     b.set(wide ? pointer.x * 0.35 : 0, 2.6 + (wide ? pointer.y * 0.18 : 0) + Math.sin(t * 0.25) * 0.06, wide ? Math.max(11.8, 18.6 / portrait) : Math.max(10.6, 7.7 / portrait));
+    // Scrolling on: the camera rises and leans in toward the rose while the set turns a little.
+    const down = p * THREE.MathUtils.clamp(scrollY / size.height, 0, 1);
+    b.y += down * 1.5; b.z -= down * 1.8; if (set.current) set.current.rotation.y = down * 0.3;
     cam.position.lerpVectors(a, b, p); look.set(0, THREE.MathUtils.lerp(2.05, 1.55, p), 0); cam.lookAt(look);
     // Shifting the picture, not the camera, leaves room for the words without bending the perspective.
     cam.setViewOffset(size.width, size.height, wide ? -size.width * 0.22 * p : 0, wide ? 0 : size.height * 0.2 * p, size.width, size.height);

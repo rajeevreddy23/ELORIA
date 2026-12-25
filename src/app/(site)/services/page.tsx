@@ -11,7 +11,7 @@ export default async function Services({ searchParams }: { searchParams: Promise
   const start = p.category && p.category in CATEGORIES ? p.category as Category : 'makeup';
   return <>
     <header className="wrap pt-32 pb-8 text-center md:pt-40"><h1 className="h1 page-in">The service garden</h1><p className="lede page-in mx-auto mt-5">Every flower is a treatment. Open one to see the price, the time it takes and what it does for you.</p></header>
-    <div className="wrap"><Garden key={start + (p.service ?? '')} services={services} start={start} initial={p.service} /></div>
+    <div className="wrap"><h2 className="sr-only">Treatments by category</h2><Garden key={start + (p.service ?? '')} services={services} start={start} initial={p.service} /></div>
     <section className="wrap sect" aria-label="Price list">
       <Words>The whole menu</Words>
       <div className="mt-10 gap-14 md:columns-2">{(Object.entries(CATEGORIES)).map(([c, title]) => <div key={c} className="mb-12 break-inside-avoid" data-reveal><h3 className="h3 border-b border-gold pb-3">{title}</h3>

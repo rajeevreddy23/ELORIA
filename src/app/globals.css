@@ -86,3 +86,6 @@ html[data-intro] .hero-copy { opacity: 0; visibility: hidden; }
 .hotspot span { width: 12px; height: 12px; border-radius: 50% 2px 50% 2px; background: var(--color-dustydeep); animation: breathe 2.4s ease-in-out infinite; }
 .hotspot:hover { background: #fff; }
 @media (max-width: 640px) { .hotspot { font-size: 0; padding: 0; width: 40px; justify-content: center; } }
+.pageline { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 70; pointer-events: none; background: linear-gradient(90deg, transparent, var(--color-gold), var(--color-dusty), transparent); transform-origin: left; animation: line 1s var(--ease-silk) both; }
+@keyframes line { from { transform: scaleX(0); } 60% { transform: scaleX(1); opacity: 1; } to { transform: scaleX(1); opacity: 0; } }
+main { animation: appear .7s ease backwards; } @keyframes appear { from { opacity: 0; } }

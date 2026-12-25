@@ -26,5 +26,5 @@ export function Compare({ face, look, light = 'day', mode = 'slide', label, afte
 export function DemoCompare({ model, look, label, sweep = false }: { model: string; look: Look; label: string; sweep?: boolean }) {
   const box = useRef<HTMLDivElement>(null), [face, set] = useState<Face | null>(null), [error, setError] = useState('');
   useEffect(() => { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); demoFace(model).then(set, x => setError(x.message)); } }, { rootMargin: '600px' }); io.observe(box.current!); return () => io.disconnect(); }, [model]);
-  return <div ref={box}>{face ? <Compare face={face} look={look} label={label} /> : <div className="soft grid aspect-[4/5] place-items-center bg-blush"><p className="p-6 text-center">{error || 'Preparing the preview'}</p></div>}</div>;
+  return <div ref={box} className="text-ink">{face ? <Compare face={face} look={look} label={label} /> : <div className="soft grid aspect-[4/5] place-items-center bg-blush"><p className="p-6 text-center">{error || 'Preparing the preview'}</p></div>}</div>;
 }
