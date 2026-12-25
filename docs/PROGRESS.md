@@ -1,7 +1,7 @@
 # ÉLORIA build progress
 
 STATUS: IN PROGRESS   (change to COMPLETE only when every box is ticked and tested)
-HEARTBEAT: 2026-12-25T09:26:14Z       (UTC ISO time, updated and pushed by the working session at least every 30 min)
+HEARTBEAT: 2026-12-25T09:27:36Z       (UTC ISO time, updated and pushed by the working session at least every 30 min)
 
 The user's full brief is docs/BRIEF.md. The user asked for the whole application, not a homepage.
 From 2026-12-25 the build continues in the cloud from https://github.com/rajeevreddy23/ELORIA (branch main),
@@ -21,7 +21,7 @@ at the user's request. That GitHub copy is the source of truth.
 
 ## Steps
 - [x] 1 Scaffold app, design tokens, git init, migrations, seed data
-- [ ] 2 Server APIs: auth, roles, availability, booking, cart, Stripe test mode, admin (written; see the log for test results)
+- [x] 2 Server APIs: auth, roles, availability, booking, cart, Stripe test mode, admin (18 of 18 API flow tests)
 - [ ] 3 3D: procedural blooming rose, products, salon; 2D fallback and reduced motion (the salon is missing)
 - [ ] 4 Intro (skippable), hero, service garden, homepage, navigation (header, footer, motion written, not yet seen in a browser)
 - [ ] 5 Makeover studio, bridal page and package builder, quiz, skincare discovery, gallery
