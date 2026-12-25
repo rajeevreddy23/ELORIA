@@ -1,0 +1,15 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import { ingredients } from "@/lib/content";
+const types = [["dry", "Often feels tight"], ["oily", "Shiny by midday"], ["combination", "A bit of both"], ["sensitive", "Reacts easily"]] as const;
+export function SkinDiscovery() {
+  const [type, setType] = useState<string>("dry"), [id, setId] = useState("hyaluronic"), sel = ingredients.find((i) => i.id === id)!, spf = ingredients.at(-1)!;
+  const fits = ingredients.filter((i) => i.suits.includes(type) && i.id !== "spf"), night = fits.filter((i) => i.id !== "vitamin-c").slice(0, 2), morning = [fits.find((i) => i.id === "vitamin-c") ?? fits[0], spf];
+  return <div className="wrap pb-24"><div role="group" aria-label="How your skin feels" className="flex flex-wrap gap-2">{types.map(([k, t]) => <button key={k} className="chip" aria-pressed={k === type} onClick={() => setType(k)}>{t}</button>)}</div>
+    <div className="mt-10 grid gap-12 lg:grid-cols-[1.2fr_1fr]"><div><h2>Six ingredients</h2><p className="mt-2 text-dusk">Bright drops suit the feeling you chose. Tap one to read about it.</p>
+      <div className="mt-8 grid grid-cols-3 gap-5">{ingredients.map((i) => { const fit = i.suits.includes(type); return <button key={i.id} aria-pressed={i.id === id} onClick={() => setId(i.id)} className="group text-center"><svg viewBox="0 0 100 120" className={`mx-auto w-full max-w-32 transition-all duration-500 ${fit ? "" : "scale-75 opacity-35"}`} aria-hidden="true"><path d="M50 6C64 34 90 52 90 78A40 38 0 0 1 10 78C10 52 36 34 50 6Z" fill={i.hue} stroke={i.id === id ? "#2a1022" : "none"} strokeWidth="4" /><path d="M28 74C28 92 40 100 52 102" stroke="#fff" strokeWidth="6" strokeLinecap="round" fill="none" opacity=".6" /></svg><span className={`mt-2 block ${i.id === id ? "font-semibold underline" : ""}`}>{i.name}</span><span className="sr-only">{fit ? "Suits your choice" : "Less suited to your choice"}</span></button>; })}</div>
+      <div aria-live="polite" className="notice mt-8"><h3>{sel.name}</h3><p className="mt-2">{sel.does}</p><dl className="mt-3 grid gap-1 text-dusk sm:grid-cols-[6rem_1fr]"><dt className="font-semibold">Feels like</dt><dd>{sel.feels}</dd><dt className="font-semibold">When</dt><dd>{sel.when}</dd><dt className="font-semibold">Take care</dt><dd>{sel.care}</dd></dl></div></div>
+      <div className="self-start rounded-[2rem_2rem_2rem_.3rem] bg-paper p-7"><h2 className="!text-3xl">A simple routine</h2>{([["Morning", ["Gentle cleanse", morning[0].name, "Light moisturiser", "Sunscreen"]], ["Evening", ["Gentle cleanse", ...night.map((n) => n.name), "Moisturiser"]]] as const).map(([t, list]) => <div key={t} className="mt-6"><h3>{t}</h3><ol className="mt-2 list-decimal space-y-1 pl-5">{list.map((x) => <li key={x}>{x}</li>)}</ol></div>)}
+        <p className="mt-6 text-sm text-dusk">Add one new product at a time and test it on your inner arm first. This is general cosmetic guidance, not medical advice. For acne, rashes or anything painful, see a dermatologist.</p><Link href="/book?service=signature-facial" className="btn mt-6">Book a facial</Link></div></div></div>;
+}

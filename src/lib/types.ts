@@ -1,0 +1,14 @@
+export type Role = "customer" | "admin";
+export type User = { id: string; email: string; name: string; role: Role; password_hash: string; created_at: string };
+export type PublicUser = Pick<User, "id" | "email" | "name" | "role">;
+export type BookingStatus = "requested" | "confirmed" | "completed" | "cancelled";
+export type Booking = { id: string; ref: string; user_id: string | null; service_id: string; staff_id: string; date: string; start_min: number; end_min: number; price: number; name: string; phone: string; email: string; notes: string; status: BookingStatus; created_at: string };
+export type OrderItem = { product_id: string; shade: string; qty: number; unit_price: number; name: string };
+export type OrderStatus = "awaiting_payment" | "reserved" | "paid" | "collected" | "cancelled";
+export type Order = { id: string; ref: string; user_id: string | null; name: string; phone: string; email: string; items: OrderItem[]; total: number; status: OrderStatus; stripe_session: string | null; created_at: string };
+export type Enquiry = { id: string; kind: "contact" | "bridal"; name: string; email: string; phone: string; event_date: string | null; message: string; handled: boolean; created_at: string };
+export type SavedLook = { id: string; user_id: string; name: string; look: Record<string, unknown>; created_at: string };
+export type Inventory = { id: string; price: number; stock: number };
+export type Session = { id: string; user_id: string; expires_at: string };
+export type Tables = { users: User; sessions: Session; bookings: Booking; orders: Order; enquiries: Enquiry; looks: SavedLook; inventory: Inventory };
+export type Table = keyof Tables;
