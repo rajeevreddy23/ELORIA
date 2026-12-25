@@ -31,8 +31,8 @@ export function Garden({ services, start = 'makeup', initial }: { services: Serv
         <ul key={cat} className="relative z-10 flex flex-wrap items-start justify-center gap-y-4">{list.map((x, i) => <li key={x.id} className={`page-in w-1/2 sm:w-1/3 ${i % 2 ? 'sm:pt-10' : ''}`} style={{ animationDelay: `${i * 0.07}s` }}>
           <button onClick={() => pick(x.id)} onPointerEnter={() => setHover(x.id)} onPointerLeave={() => setHover('')} onFocus={() => setHover(x.id)} onBlur={() => setHover('')} aria-pressed={x.id === s?.id} className="group flex w-full flex-col items-center gap-2 px-1 text-center">
             <span ref={el => { slots.current[x.id] = el; }} className="relative block aspect-square w-[min(100%,170px)]">
-              {!live && <><img src={`/stills/${species}-bud.webp`} alt="" className={`absolute inset-0 h-full w-full object-contain transition duration-700 ${x.id === s?.id || x.id === hover ? 'scale-125 opacity-0' : 'scale-[2.1]'}`} />
-                <img src={`/stills/${species}.webp`} alt="" className={`absolute inset-0 h-full w-full object-contain transition duration-700 ${x.id === s?.id || x.id === hover ? 'scale-105' : 'scale-50 rotate-[-30deg] opacity-0'}`} /></>}
+              {!live && <><img src={`/stills/${species}-bud.webp`} alt="" className={`pointer-events-none absolute inset-0 h-full w-full object-contain transition duration-700 ${x.id === s?.id || x.id === hover ? 'scale-125 opacity-0' : ''}`} />
+                <img src={`/stills/${species}.webp`} alt="" className={`pointer-events-none absolute inset-0 h-full w-full object-contain transition duration-700 ${x.id === s?.id || x.id === hover ? 'scale-105' : 'scale-50 rotate-[-30deg] opacity-0'}`} /></>}
             </span>
             <span className={`rounded-[16px_4px_16px_4px] px-3 py-1.5 leading-snug transition-colors ${x.id === s?.id ? 'bg-plum text-pearl' : 'bg-pearl/80 group-hover:bg-pearl'}`}>{x.name}</span>
           </button></li>)}</ul>

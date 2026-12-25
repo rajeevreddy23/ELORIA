@@ -20,7 +20,7 @@ for (const [size, viewport] of [['desktop', { width: 1366, height: 850 }], ['pho
     if (!view) for (let y = 0, h = await page.evaluate(() => document.body.scrollHeight); y < h; y += viewport.height * 0.6) { await page.mouse.wheel(0, viewport.height * 0.6); await page.waitForTimeout(160); }
     await page.waitForTimeout(Number(process.env.WAIT || 1800));
     if (!view) { await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(700); }
-    const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    const wide = await page.evaluate(w => document.documentElement.scrollWidth - w, viewport.width);
     if (wide > 1) errors.push(`page is ${wide}px wider than the screen`);
     const name = `${size}${path.replace(/[^a-z0-9]+/gi, '-').replace(/-$/, '') || '-home'}.png`;
     await page.screenshot({ path: join(dir, name), fullPage: !view });

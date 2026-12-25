@@ -15,7 +15,8 @@
     "test:flows": "node tests/flows.mjs",
     "test:screens": "node tests/screens.mjs",
     "test:prepare": "node tests/prepare.mjs",
-    "test:server": "node tests/server.mjs"
+    "test:server": "node tests/server.mjs",
+    "test:ui": "node tests/ui.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",

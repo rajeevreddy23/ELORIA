@@ -9,7 +9,8 @@ import { scrollHold } from './Motion';
 
 const NAV = [['/services', 'Services', 'mask-brush'], ['/makeover', 'Makeover', 'makeup-lips'], ['/bridal', 'Bridal', 'bride-gold'], ['/shop', 'Shop', 'serum-leaf'], ['/gallery', 'Gallery', 'nails-lilac'], ['/lounge', 'The lounge', 'salon-rose'], ['/experts', 'Experts', 'expert-1']] as const;
 const MORE = [['/quiz', 'Find your look'], ['/skincare', 'Skincare guide'], ['/contact', 'Contact and directions']] as const;
-const HERO = ['/', '/bridal'];
+/** Pages that open on a dark background need a light header until it turns solid. */
+const DARK = ['/bridal', '/shop'];
 export function Header({ user }: { user: { name: string; role: string } | null }) {
   const path = usePathname(), [solid, setSolid] = useState(false), [hide, setHide] = useState(false), [open, setOpen] = useState(false), [pic, setPic] = useState(0);
   const count = useBag(s => Object.values(s.items).reduce((a, b) => a + b, 0)), dlg = useRef<HTMLDivElement>(null), btn = useRef<HTMLButtonElement>(null);
@@ -20,7 +21,7 @@ export function Header({ user }: { user: { name: string; role: string } | null }
       if (e.key === 'Tab') { const f = [...dlg.current!.querySelectorAll<HTMLElement>('a,button')], a = f[0], z = f.at(-1)!; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } };
     addEventListener('keydown', k); return () => { removeEventListener('keydown', k); scrollHold(false); }; }, [open]);
   if (path.startsWith('/admin') || path.startsWith('/dev')) return null;
-  const light = path === '/bridal' && !solid, account = user ? (user.role === 'customer' ? ['/account', 'Account'] : ['/admin', 'Dashboard']) : ['/login', 'Log in'];
+  const light = DARK.includes(path) && !solid, account = user ? (user.role === 'customer' ? ['/account', 'Account'] : ['/admin', 'Dashboard']) : ['/login', 'Log in'];
   return <>
     <header className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,color,box-shadow] duration-500 ${hide && !open ? '-translate-y-full focus-within:translate-y-0' : ''} ${solid ? 'bg-pearl/90 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md' : ''} ${light ? 'text-ivory' : 'text-ink'}`}>
       <div className="mx-auto flex h-[72px] max-w-[1480px] items-center justify-between gap-6 px-[clamp(18px,3.5vw,48px)]">
