@@ -25,3 +25,5 @@ export function PageHead({ title, children, image, alt = '', position }: { title
 export function Empty({ title, children, href, action }: { title: string; children?: ReactNode; href?: string; action?: string }) {
   return <div className="soft flex flex-col items-start gap-4 bg-ivory p-8 md:p-12"><p className="h3">{title}</p>{children && <p className="text-mute max-w-[52ch]">{children}</p>}{href && <Link href={href} className="btn btn-sm">{action}</Link>}</div>;
 }
+/** A few petals drifting across a section. Positions are fixed so server and browser agree. */
+export const PetalFall = ({ count = 14 }: { count?: number }) => <div className="petalfall" aria-hidden="true">{Array.from({ length: count }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 97}%`, '--s': `${10 + ((i * 7) % 14)}px`, '--d': `${11 + ((i * 5) % 9)}s`, '--w': `${-((i * 23) % 17)}s` } as React.CSSProperties} />)}</div>;
